@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+    <head
+        prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#"
+    >
+        <!--#include virtual="/includes/gtm.html" -->
+        <!--#include virtual="/includes/header-lp.html" -->
+        <link rel="stylesheet" href="/assets/style.css" />
+    </head>
+    <body class="v-lp s-maintenance_isp">
+        <!--#include virtual="/includes/gtm-noscript.html" -->
+
+        <main class="page">
+            <section class="section section-hero">
+                <h1 class="hero-kv">
+                    <img src="/images/kv_top.png" alt="ダミー" />
+                </h1>
+
+                <div class="hero-notice">
+                    <p class="font-14px">
+                        メンテナンス中のため、現在レシートおよびEC購入明細の登録ができません。
+                        <br />
+                        お手数をおかけしますが、メンテナンス終了後に再度アクセスをお願いいたします。
+                        <br />
+                        ご迷惑をおかけし大変申し訳ございませんが、ご理解のほどお願いいたします。
+                    </p>
+                </div>
+
+                <!-- <div class="hero-anchor">
+	<ul>
+		<li>
+			<a class="BtnLineAnchor" href="#Prize">景品</a>
+		</li>
+		<li>
+			<a class="BtnLineAnchor" href="#Target" data-anchor>対象商品</a>
+		</li>
+	</ul>
+</div> -->
+                <script>
+                    window.addEventListener("load", () => {
+                        const links =
+                            document.querySelectorAll("a[data-anchor]");
+
+                        links.forEach((link) => {
+                            link.addEventListener("click", (event) => {
+                                event.preventDefault();
+
+                                const targetId = link
+                                    .getAttribute("href")
+                                    ?.replace("#", "");
+                                if (!targetId) return;
+
+                                const target =
+                                    document.getElementById(targetId);
+                                if (!target) return;
+
+                                const btn =
+                                    target.querySelector(".BtnSolidPlus");
+                                if (btn) {
+                                    btn.click();
+
+                                    target.scrollIntoView({
+                                        behavior: "smooth",
+                                        block: "start",
+                                    });
+                                }
+                            });
+                        });
+                    });
+                </script>
+
+                <!--#include virtual="/includes/days.html" -->
+                <!--#include virtual="/includes/outline.html" -->
+
+                <nav class="hero-cta">
+                    <p class="hero-cta-text">
+                        参加には規約への同意が必要です。
+                        <br />
+                        応募規約は
+                        <a href="#Terms" class="hero-cta-link">こちら</a>
+                    </p>
+
+                    <a href="/index.html" class="BtnSolidBlank"
+                        >キャンペーンに参加</a
+                    >
+                </nav>
+            </section>
+
+            <!--#include virtual="/includes/target.html" -->
+
+            <!--#include virtual="/includes/prize.html" -->
+
+            <section class="section section-howto">
+                <h2 class="header-balloon">キャンペーン参加方法</h2>
+
+                <figure>
+                    <img src="/images/index_howto.png" alt="" />
+                </figure>
+            </section>
+
+            <section id="History" class="section section-history">
+                <h2 class="header-hidden">履歴</h2>
+
+                <nav>
+                    <ul>
+                        <li>
+                            <a class="BtnLineArrow" href="/history.html"
+                                >応募履歴</a
+                            >
+                        </li>
+                        <li class="!mt-3">
+                            <a class="BtnLineArrow" href="/history_sticker.html"
+                                >応募シール獲得履歴</a
+                            >
+                        </li>
+                    </ul>
+                </nav>
+            </section>
+
+            <section class="section section-menu">
+                <div id="Terms" class="accordion">
+                    <h2 class="BtnSolidPlus">応募規約</h2>
+
+                    <div class="accordion-content">
+                        <!--#include virtual="/includes/terms.html" -->
+                    </div>
+                </div>
+
+                <div id="Question" class="accordion !mt-3">
+                    <h2 class="BtnSolidPlus">よくある質問</h2>
+
+                    <div class="accordion-content">
+                        <!--#include virtual="/includes/question.html" -->
+                    </div>
+                </div>
+                <!--#include virtual="/includes/inquiry.html" -->
+            </section>
+        </main>
+
+        <!--#include virtual="/includes/footer.html" -->
+
+        <script src="/js/contents.min.js"></script>
+    </body>
+</html>
