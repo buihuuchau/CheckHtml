@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="33" height="33" viewBox="0 0 33 33">
+  <defs>
+    <style>
+      .cls-1 {
+        filter: url(#filter);
+      }
+    </style>
+    <filter id="filter" filterUnits="userSpaceOnUse">
+      <feFlood result="flood"/>
+      <feComposite result="composite" operator="in" in2="SourceGraphic"/>
+      <feBlend result="blend" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="icon_arrow_reverse_bk.svg" class="cls-1">
+    <image id="ベクトルスマートオブジェクト_のコピー" data-name="ベクトルスマートオブジェクト のコピー" width="33" height="33" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAhCAYAAABX5MJvAAABbElEQVRYhc2YsU7DMBCGf5uxUpjKI/AIiBF16EuA2bMz5FGYkZD6DEwZoY/AXCqRjb3lR1c5kmVo49gR9j9Gvv8+XWKfLwqBIqkB3ABYArgGcAngAsAZgD2ADsA7gFcALwBapdR3qP9JkaxINiQ3HKeNjatSAQzJz5HJfUm8iUk+I7lKTO5L/GahAHOS64REpyS+85AKxALU1qMOADlekYRXUHs+DwPrV8cAzEQA5yTfAuKMDyDbsPtHANpdU7nBzcjke5J3CQC9mj5YjzyIBOB2AgDavFoMFpkAei207QUhkj5wr5R6dgFsn7gK9PhLSzFqM1WgVytm24wAoq0Y7jICiHYYWPDov0N5NiHAQcVUoohvIvvu0PZOOCRZ9+SCKKW+7BmzTjgjcMhfwolZRu9AfBedAqRxDXLcJ7pf40D2m5VjkPeOiVJu2yhh7vAqkm8C82BM5K5x1UXNoh5IP5V/jEwePJXn/z8B4AcFKq4BJnkk6gAAAABJRU5ErkJggg=="/>
+  </g>
+</svg>

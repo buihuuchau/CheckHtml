@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja" data-variant="liff" data-state="lower">
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">
+	<!--#include virtual="/includes/gtm.html" -->
+	<!--#include virtual="/includes/header-liff.html" -->
+	<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="v-liff s-lower p-form">
+	<!--#include virtual="/includes/gtm-noscript.html" -->
+	<main class="page">
+		<section class="section section-hero">
+			<!--#include virtual="/includes/kv-liff.html" -->
+		</section>
+
+		<section class="section section-form section-form_confirm">
+			<h2 class="header-balloon">お問い合わせフォーム</h2>
+			<p class="font-15px">下記の内容で登録してよろしければ、「送信する」ボタンを押してください。</p>
+			<form action="form_finish.html">
+				<h3 class="header-dot">
+					<span class="dot-title">お問い合わせ内容</span>
+				</h3>
+				<dl>
+					<dt>お問い合わせID<span>必須</span>
+				</dt>
+				<dd>000000010005</dd>
+			</dl>
+			<dl>
+				<dt>お問い合わせ内容<span>必須</span>
+			</dt>
+			<dd class="radioQ1">キャンペーンの概要に関するお問い合わせ(対象製品や対象金額など)</dd>
+		</dl>
+		<dl>
+			<dt>件名<span>必須</span>
+		</dt>
+		<dd class="textQ2">対象製品を教えてください。</dd>
+	</dl>
+	<dl>
+		<dt>お問い合わせ内容<span>必須</span>
+	</dt>
+	<dd class="textQ3">今回のキャンペーンで●●●●は対象製品に含まれますか？</dd>
+</dl>
+<dl>
+	<dt>添付画像</dt>
+	<dd class="preview-image">
+		<img src="/images/dummy_receipt.png" alt="">
+	</dd>
+	<dd class="preview-image">
+		<img src="/images/dummy_receipt.png" alt="">
+	</dd>
+</dl>
+<h3 class="header-dot !mt-5">
+	<span class="dot-title">お客さま情報</span>
+</h3>
+<dl>
+	<dt>メールアドレス<span>必須</span>
+</dt>
+<dd class="textQ4">lsp@example.com</dd>
+</dl>
+<nav class="control !mt-5">
+	<ul>
+		<li>
+			<button type="submit" class="BtnSolidArrow BtnNoEffect">送信する</button>
+		</li>
+		<li>
+			<a href="/form_input.html" class="BtnLineReverse BtnNoEffect">入力内容を修正する</a>
+		</li>
+	</ul>
+	<p class="notice-text !mt-2">※お問い合わせは24時間受け付けておりますが、ご返信にはお時間を頂戴しております。</p>
+</nav>
+</form>
+</section>
+</main>
+<!--#include virtual="/includes/footer.html" -->
+<script type="module" src="/js/contents.min.js"></script>
+</body>
+</html>

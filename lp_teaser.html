@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">
+	<!--#include virtual="/includes/gtm.html" -->
+	<!--#include virtual="/includes/header-lp.html" -->
+	<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="v-lp s-teaser">
+	<!--#include virtual="/includes/gtm-noscript.html" -->
+	<main class="page">
+		<section class="section section-hero">
+			<h1 class="hero-kv">
+				<img src="/images/kv_top.png" alt="購入本数に応じて、お好きなデジタルポイント最大2,000pt必ずもらえる！">
+			</h1>
+			<div class="hero-teaser !mt-6">
+				<h2 class="font-20px font-bold !mb-2">
+					ただいま準備中です。
+					<br>
+					今しばらくお待ちください。
+				</h2>
+				<!--#include virtual="/includes/days.html" -->
+				<!--#include virtual="/includes/outline.html" -->
+			</div>
+		</section>
+		<!--#include virtual="/includes/target.html" -->
+		<!--#include virtual="/includes/prize.html" -->
+		<section class="section section-howto">
+			<h2 class="header-balloon">キャンペーン参加方法</h2>
+			<figure>
+				<img src="/images/index_howto.png" alt="">
+			</figure>
+		</section>
+
+		<section class="section section-menu">
+			<div id="Terms" class="accordion">
+				<h2 class="BtnSolidPlus">応募規約</h2>
+				<div class="accordion-content">
+					<!--#include virtual="/includes/terms.html" -->
+				</div>
+			</div>
+
+			<div id="Question" class="accordion !mt-3">
+				<h2 class="BtnSolidPlus">よくある質問</h2>
+				<div class="accordion-content">
+					<!--#include virtual="/includes/question.html" -->
+				</div>
+			</div>
+			<!--#include virtual="/includes/inquiry.html" -->
+		</section>
+	</main>
+	<!--#include virtual="/includes/footer.html" -->
+	<script type="module" src="/js/contents.min.js"></script>
+	<script>window.addEventListener('load', () => {
+		const links = document.querySelectorAll('[data-anchor="Product"]');
+		const terms = document.querySelector('#Terms');
+		links.forEach((link) => {
+		const cleanLink = link.cloneNode(true);
+		link.replaceWith(cleanLink);
+		cleanLink.addEventListener('click', (event) => {
+		event.preventDefault();
+		const jump = () => {
+		const product = document.getElementById('Product');
+		if (!product) return;
+		product.scrollIntoView({
+		behavior: 'smooth',
+		block: 'start'
+		});
+		};
+		if (!terms) {
+		jump();
+		return;
+		}
+		if (terms.querySelector('.BtnSolidMinus')) {
+		jump();
+		return;
+		}
+		const plusBtn = terms.querySelector('.BtnSolidPlus');
+		if (plusBtn) {
+		plusBtn.classList.remove('BtnSolidPlus');
+		plusBtn.classList.add('BtnSolidMinus');
+		}
+		const contents = terms.querySelectorAll('.accordion-content');
+		contents.forEach((el) => {
+		el.style.display = 'block';
+		});
+		jump();
+		});
+		});
+		});</script>
+</body>
+</html>

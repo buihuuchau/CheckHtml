@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja" data-variant="liff" data-state="lower">
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">
+	<!--#include virtual="/includes/gtm.html" -->
+	<!--#include virtual="/includes/header-liff.html" -->
+	<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="v-liff s-lower p-form">
+	<!--#include virtual="/includes/gtm-noscript.html" -->
+	<main class="page">
+		<section class="section section-hero">
+			<!--#include virtual="/includes/kv-liff.html" -->
+		</section>
+
+		<section class="section section-form section-form_input">
+			<h2 class="header-balloon">お問い合わせフォーム</h2>
+			<p class="font-15px">下記フォームに必要事項をご入力の上、「入力内容の確認」ボタンを押してください。</p>
+			<form action="form_confirm.html">
+				<h3 class="header-dot">
+					<span class="dot-title">お問い合わせ内容</span>
+				</h3>
+				<dl>
+					<dt>お問い合わせID</dt>
+					<dd>000000010005</dd>
+				</dl>
+				<fieldset class="radioQ1 !mt-3">
+					<legend>お問い合わせ内容<span class="required-indicator">必須</span>
+				</legend>
+				<div class="answer">
+					<label>
+						<input type="radio" name="naiyo" value="1">キャンペーンの概要に関するお問い合わせ(対象製品や対象金額など)</label>
+						<label>
+							<input type="radio" name="naiyo" value="2">キャンペーンの応募方法に関するお問い合わせ</label>
+							<label>
+								<input type="radio" name="naiyo" value="3">キャンペーンの賞品に関するお問い合わせ</label>
+								<label>
+									<input type="radio" name="naiyo" value="4">その他のお問い合わせ</label>
+								</div>
+							</fieldset>
+							<fieldset class="textQ2">
+								<legend>件名<span class="required-indicator">必須</span>
+							</legend>
+							<div class="answer">
+								<label>
+									<input type="text" name="kenmei" value="" placeholder="件名を入力してください。">
+								</label>
+							</div>
+						</fieldset>
+						<fieldset class="textQ3">
+							<legend>お問い合わせ内容<span class="required-indicator">必須</span>
+						</legend>
+						<div class="answer">
+							<textarea name="naiyotxt" cols="50" rows="5" placeholder="お問い合わせ内容を入力してください。"></textarea>
+							<p class="notice">※できるだけ詳細にご記入ください。</p>
+						</div>
+					</fieldset>
+					<fieldset>
+						<legend>添付画像</legend>
+						<div class="answer">
+							<label>
+								<input type="file" accept="image/*,.jpg,.jpeg,.png,.pdf" capture="environment">
+							</label>
+							<label>
+								<input type="file" accept="image/*,.jpg,.jpeg,.png,.pdf" capture="environment">
+							</label>
+							<label>
+								<input type="file" accept="image/*,.jpg,.jpeg,.png,.pdf" capture="environment">
+							</label>
+							<label>
+								<input type="file" accept="image/*,.jpg,.jpeg,.png,.pdf" capture="environment">
+							</label>
+							<label>
+								<input type="file" accept="image/*,.jpg,.jpeg,.png,.pdf" capture="environment">
+							</label>
+							<p class="notice">
+								※15MB以下、jpg､png､pdf形式が送信可能です。<br>
+								※最大5枚まで添付が可能です。
+							</p>
+						</div>
+					</fieldset>
+					<h3 class="header-dot !mt-5">
+						<span class="dot-title">お客さま情報</span>
+					</h3>
+					<fieldset class="input-mail textQ4 !mt-3">
+						<legend>メールアドレス<span class="required-indicator">必須</span>
+					</legend>
+					<div class="answer">
+						<label>
+							<input type="email" name="mail" value="" class="textQ4-1" placeholder="例）lsp@example.com">
+						</label>
+						<p>確認のため、もう一度メールアドレスのご入力をお願いします。</p>
+						<label>
+							<input type="email" name="mail-re" value="" class="textQ4-2" placeholder="例）lsp@example.com">
+						</label>
+						<p class="error">メールアドレスが一致しません。</p>
+					</div>
+				</fieldset>
+				<h3 class="header-dot !mt-5">
+					<span class="dot-title">個人情報の取り扱いについて</span>
+				</h3>
+				<p class="!mt-3 font-15px">本キャンペーンの応募規約ならびに個人情報の取り扱いについてお読みになり、同意いただける場合は「同意する」にチェックをつけ、「入力内容の確認」に進んでください。</p>
+				<fieldset class="input-privacy">
+					<legend>応募規約・個人情報の取り扱い</legend>
+					<div class="terms">
+						<!--#include virtual="/includes/terms.html" -->
+					</div>
+					<label>
+						<input class="privacy-agree" type="checkbox" name="privacycheck" value="1">同意する</label>
+					</fieldset>
+					<div class="control">
+						<ul>
+							<li>
+								<button class="BtnSolidArrowGray" type="submit">入力内容の確認</button>
+							</li>
+						</ul>
+					</div>
+				</form>
+				<div class="menu !mt-3">
+					<nav>
+						<ul>
+							<li>
+								<a class="BtnLineArrow" href="/index.html">キャンペーントップページへ</a>
+							</li>
+						</ul>
+					</nav>
+				</div>
+			</section>
+		</main>
+		<!--#include virtual="/includes/footer.html" -->
+		<script type="module" src="/js/contents.min.js"></script>
+		<script type="module" src="js/contact.js"></script>
+</body>
+</html>
