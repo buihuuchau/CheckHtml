@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja" data-variant="liff" data-state="lower">
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">
+	<!--#include virtual="/includes/gtm.html" -->
+	<!--#include virtual="/includes/header-liff.html" -->
+	<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="v-liff s-lower p-confirm_shop">
+	<!--#include virtual="/includes/gtm-noscript.html" -->
+	<main class="page">
+		<section class="section section-hero">
+			<!--#include virtual="/includes/kv-liff.html" -->
+			<div class="notice">
+				<p class="font-14px font-bold">
+					ただいまPayPayポイントのメンテナンス中です。
+					<br>
+					【メンテナンス期間】
+					<br>
+					2026年9月25日(金)17:00～9月28日(月)8:59
+					<br>
+					※メンテナンス期間は延長となる場合がございます。
+					<br>
+					PayPayポイントへの応募ができません。
+					<br>
+					メンテナンス終了後に再度アクセスをお願いいたします。
+				</p>
+			</div>
+		</section>
+
+		<section class="section section-confirm_shop">
+			<h2 class="header-balloon">購入個数確認</h2>
+			<p class="font-15px font-notice">
+				一度にご登録頂けるレシートは1枚のみになります。<br>
+				今回ご登録いただくレシート1枚に含まれる数量をご入力ください。<br>
+				コンビニエンスストアにて購入されたレシートは対象外となります。
+			</p>
+			<form id="uploadForm" class="!mt-4" action="loading.html" enctype="multipart/form-data">
+				<ul class="itemList">
+					<li>
+						<p>
+							<span class="itemList__name">1本</span>
+						</p>
+						<span class="itemList__times">&times;</span>
+						<span class="itemList__num">
+							<input type="number" placeholder="0" inputmode="numeric" class="js-limit" data-point="1">
+						</span>
+					</li>
+				</ul>
+				<p class="!mt-2 font-12px text-left">
+					対象製品をお買い上げのレシートをご登録いただくと、初回1本目のみ100ポイント、2～5本目は20ポイント/本を獲得できます。<br>
+					お買い上げの本数を入力してください。<br>
+					<span class="font-notice font-bold">ご応募いただくレシートは、有効期間中にお買い上げいただいたものに限ります。無料クーポンで引き換えた対象製品は対象にはなりません。</span>
+				</p>
+				<ul class="!mt-2 font-12px text-left !pl-[1em] !-indent-[1em]">
+					<li>※購入個数は正しく記載してください。</li>
+					<li>※正しく記載されていない場合、ポイントが獲得できない可能性があります。</li>
+				</ul>
+				<h2 class="!mt-9 header-balloon">ポイント選択</h2>
+				<div class="pointList">
+					<ul>
+						<li>
+							<label>
+								<input id="point01" type="radio" name="point" value="PayPayポイント">
+								PayPayポイント
+							</label>
+						</li>
+						<li>
+							<label>
+								<input id="point02" type="radio" name="point" value="楽天ポイント">
+								楽天ポイント
+							</label>
+						</li>
+						<li>
+							<label>
+								<input id="point03" type="radio" name="point" value="dポイント">
+								dポイント
+							</label>
+						</li>
+						<li>
+							<label>
+								<input id="point04" type="radio" name="point" value="Vポイント">
+								Vポイント
+							</label>
+						</li>
+					</ul>
+				</div>
+
+				<div class="!mt-5 accordion">
+					<h3 class="BtnSolidPlus">撮影に関する注意点</h3>
+					<div class="accordion-content">
+						<img src="/images/index_howto-upload.jpg" alt="">
+					</div>
+				</div>
+				<button class="BtnSolidArrow _disabled BtnNoEffect !mt-3" type="button" data-modal="shop">レシートを読み込む</button>
+				<!--#include virtual="/includes/filesize.html" -->
+				<div class="modal modal-shop">
+					<div class="modal-inner">
+						<p class="font-14px font-notice">レシートが正しく読み込まれると下記ポイント数を獲得いただけます。</p>
+						<h3 class="!mt-6 font-21px font-bold">購入本数<span class="buy-amount">0</span>本</h3>
+						<div class="seal-num">
+							<p class="point-type">ポイント名</p>
+							<p class="seal-amount">0</p>
+							<p>ポイント</p>
+						</div>
+						<p class="font-bold font-notice">残り獲得可能本数<span>0</span>本</p>
+						<p class="!mt-1 font-12px">※初回1本目は100pt、2～5本目は20pt/本の獲得となります。</p>
+						<p class="!mt-1 font-12px">※ポイント獲得状況によって「獲得予定ポイント」と実際の獲得ポイントが異なる場合がございます。</p>
+						<ul class="!mt-6">
+							<li>
+								<input id="input-image" type="file" name="image" accept="image/png, image/jpeg" capture="environment">
+								<button type="submit">アップロード</button>
+								<label for="input-image" class="BtnSolidArrow input-image BtnNoEffect">レシートを読み込む</label>
+								<div class="BtnSolidArrow _disabled BtnLoading">画像読み取り中</div>
+							</li>
+						</ul>
+						<p class="!mt-3 font-15px font-notice">レシート送信後は、画面を操作せずお待ちください。</p>
+						<button class="modal-close" type="button">閉じる</button>
+					</div>
+				</div>
+			</form>
+			<div class="menu">
+				<nav>
+					<ul>
+						<li>
+							<a class="BtnLineArrow" href="/index.html">キャンペーントップページへ</a>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</section>
+	</main>
+	<!--#include virtual="/includes/footer.html" -->
+	<script type="module" src="/js/contents.min.js"></script>
+	<script type="module" src="/js/modal.js"></script>
+	<script type="module" src="/js/image-input.js"></script>
+	<script type="module" src="/js/input-point-confirm.js"></script>
+</body>
+</html>

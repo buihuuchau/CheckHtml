@@ -5,118 +5,165 @@ document.addEventListener('keydown', (e) => {
 	}
 });
 
+// iOS判定
 function isIOS() {
-	// UA-CH（将来向け）
 	if (navigator.userAgentData) {
 		const { platform } = navigator.userAgentData;
 		if (platform === 'iOS') return true;
 	}
-
-	// fallback
 	const ua = navigator.userAgent;
 	const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-
-	const isiPhone = /iPhone/.test(ua);
-	const isiPod = /iPod/.test(ua);
-	const isiPad =
-		/iPad/.test(ua) ||
-		(/Macintosh/.test(ua) && isTouch);
-
-	return isiPhone || isiPod || isiPad;
+	return /iPhone|iPod|iPad/.test(ua) || (/Macintosh/.test(ua) && isTouch);
 }
 
-function validateForm() {
-	// privacy checkbox
-	const privacyCheckedCount =
-		document.querySelectorAll('input[type="checkbox"].privacy-agree:checked').length;
-
-	// Q1 radio
-	const q1CheckedCount =
-		document.querySelectorAll('.radioQ1 input[type="radio"]:checked').length;
-
-	// Q2 text
-	const q2Input = document.querySelector('.textQ2 input[type="text"]');
-	const q2Length = q2Input ? q2Input.value.length : 0;
-
-	// Q3 textarea
-	const q3Textarea = document.querySelector('.textQ3 textarea');
-	const q3Length = q3Textarea ? q3Textarea.value.length : 0;
-
-	// Q4 text（2項目）
-	const q4Input1 = document.querySelector('.textQ4 input.textQ4-1');
-	const q4Input2 = document.querySelector('.textQ4 input.textQ4-2');
-
-	const q4Value1 = q4Input1 ? q4Input1.value : '';
-	const q4Value2 = q4Input2 ? q4Input2.value : '';
-
-	const submitButton = document.querySelector('.control button[type="submit"]');
-	const q4Error = document.querySelector('.textQ4 .error');
-
-	if (!submitButton) return;
-
-	// Q4 未入力
-	if (q4Value2.length === 0) {
-		disableSubmit(submitButton);
-		return;
-	}
-
-	// Q4 不一致
-	if (q4Value1 !== q4Value2) {
-		if (q4Error) q4Error.style.display = 'block';
-		disableSubmit(submitButton);
-		return;
-	}
-
-	// Q4 OK
-	if (q4Error) q4Error.style.display = 'none';
-
-	// 全体チェック
-	const isValid =
-		privacyCheckedCount > 0 &&
-		q1CheckedCount > 0 &&
-		q2Length > 0 &&
-		q3Length > 0 &&
-		q4Value1.length > 0;
-
-	if (isValid) {
-		enableSubmit(submitButton);
-	} else {
-		disableSubmit(submitButton);
-	}
+// メール形式チェック（半角英数字と標準記号のみ許可、全角はエラー）
+function isValidEmail(email) {
+	return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email);
 }
 
+// 15MB制限
+const MAX_FILE_SIZE = 15 * 1024 * 1024;
+
+// submit制御
 function enableSubmit(button) {
 	button.classList.remove('BtnSolidArrowGray');
 	button.classList.add('BtnSolidArrow');
 }
-
 function disableSubmit(button) {
 	button.classList.remove('BtnSolidArrow');
 	button.classList.add('BtnSolidArrowGray');
 }
 
-// 入力監視
-document.addEventListener('change', (e) => {
-	if (e.target.matches('input, select')) {
-		validateForm();
-	}
-});
+// ===== 触ったかどうか管理 =====
+let emailTouched = false;
 
-document.addEventListener('input', (e) => {
+// フォーム全体チェック
+function validateForm() {
+	const submitButton = document.querySelector('.control button[type="submit"]');
+	if (!submitButton) return;
+
+	// privacy checkbox
+	const privacyChecked = document.querySelector('.privacy-agree:checked') !== null;
+
+	// Q1 radio
+	const q1Checked = document.querySelector('.radioQ1 input[type="radio"]:checked') !== null;
+
+	// Q2 text
+	const q2Input = document.querySelector('.textQ2 input[type="text"]');
+	const q2Valid = q2Input && q2Input.value.trim().length > 0;
+
+	// Q3 textarea
+	const q3Textarea = document.querySelector('.textQ3 textarea');
+	const q3Valid = q3Textarea && q3Textarea.value.trim().length > 0;
+
+	// ===== メール =====
+	const q4Input1 = document.querySelector('.textQ4 input.textQ4-1');
+	const q4Input2 = document.querySelector('.textQ4 input.textQ4-2');
+
+	const q4Value1 = q4Input1 ? q4Input1.value.trim() : '';
+	const q4Value2 = q4Input2 ? q4Input2.value.trim() : '';
+
+	const q4Error = document.querySelector('.textQ4 .error');
+
+	let q4Valid = false;
+	let q4ErrorMessage = '';
+
+	if (!q4Value1 && !q4Value2) {
+		q4Valid = false;
+		if (emailTouched) {
+			q4ErrorMessage = 'メールアドレスを入力してください。';
+		}
+	} else if (!q4Value1 || !q4Value2) {
+		q4Valid = false;
+		if (emailTouched) {
+			q4ErrorMessage = 'メールアドレスを入力してください。';
+		}
+	} else if (!isValidEmail(q4Value1) || !isValidEmail(q4Value2)) {
+		q4Valid = false;
+		if (emailTouched) {
+			q4ErrorMessage = 'メールアドレスの形式が正しくありません。';
+		}
+	} else if (q4Value1 !== q4Value2) {
+		q4Valid = false;
+		if (emailTouched) {
+			q4ErrorMessage = 'メールアドレスが一致しません。';
+		}
+	} else {
+		q4Valid = true;
+	}
+
+	if (q4Error) {
+		if (!emailTouched || q4Valid) {
+			q4Error.style.display = 'none';
+		} else {
+			q4Error.textContent = q4ErrorMessage;
+			q4Error.style.display = 'block';
+		}
+	}
+
+	// ===== ファイルチェック =====
+	const fileInputs = document.querySelectorAll('input[type="file"]');
+	const fileErrorElement = document.querySelector('fieldset .error');
+
+	let fileValid = true;
+
+	fileInputs.forEach(input => {
+		const file = input.files[0];
+		if (file && file.size > MAX_FILE_SIZE) {
+			fileValid = false;
+		}
+	});
+
+	if (fileErrorElement) {
+		fileErrorElement.style.display = fileValid ? 'none' : 'block';
+	}
+
+	// ===== 全体判定 =====
+	const isValid =
+		privacyChecked &&
+		q1Checked &&
+		q2Valid &&
+		q3Valid &&
+		q4Valid &&
+		fileValid;
+
+	if (isValid) enableSubmit(submitButton);
+	else disableSubmit(submitButton);
+}
+
+// ===== 入力監視 =====
+document.addEventListener('input', e => {
+	// メール触った判定
+	if (e.target.matches('.textQ4 input')) {
+		emailTouched = true;
+	}
+
 	if (e.target.matches('input, textarea')) {
 		validateForm();
 	}
 });
 
-// 初期判定
-window.addEventListener('load',function(){
+document.addEventListener('change', e => {
+	if (e.target.matches('input, select')) {
+		validateForm();
+	}
+});
+
+// ===== 初期ロード =====
+window.addEventListener('load', () => {
 	validateForm();
 
-	// iOS のときは capture を削除
+	// iOS capture削除
 	if (isIOS()) {
-		document.querySelectorAll('input[type="file"][capture]')
-			.forEach(input => {
-				input.removeAttribute('capture');
-			});
+		document.querySelectorAll('input[type="file"][capture]').forEach(input => {
+			input.removeAttribute('capture');
+		});
 	}
+
+	// ファイル選択専用 change
+	document.querySelectorAll('input[type="file"]').forEach(input => {
+		input.addEventListener('change', () => {
+			validateForm();
+		});
+	});
 });
